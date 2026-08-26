@@ -2,15 +2,13 @@
 SELECT
     c.customer_id,
     c.name,
-    ROUND(COALESCE(SUM(oi.quantity * oi.unit_price), 0), 2) AS total_spent
+    ROUND(COALESCE(SUM(o.amount), 0), 2) AS total_spent
 FROM customers c
 LEFT JOIN orders o
        ON o.customer_id = c.customer_id
       AND o.status = 'completed'
-LEFT JOIN order_items oi
-       ON oi.order_id = o.order_id
 WHERE c.signup_date >= DATE '2025-01-01'
-  AND c.signup_date <  DATE '2026-01-01'
+  AND c.signup_date < DATE '2026-01-01'
 GROUP BY c.customer_id, c.name
 ORDER BY total_spent DESC, c.customer_id ASC;
 
