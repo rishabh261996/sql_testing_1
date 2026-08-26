@@ -1,17 +1,17 @@
 -- Task 1
+
 SELECT
     c.customer_id,
     c.name,
-    ROUND(COALESCE(SUM(o.amount), 0), 2) AS total_spent
+    COALESCE(SUM(o.amount), 0.00) AS total_spent
 FROM customers c
 LEFT JOIN orders o
-       ON o.customer_id = c.customer_id
-      AND o.status = 'completed'
+    ON c.customer_id = o.customer_id
+   AND o.status = 'completed'
 WHERE c.signup_date >= DATE '2025-01-01'
   AND c.signup_date < DATE '2026-01-01'
 GROUP BY c.customer_id, c.name
 ORDER BY total_spent DESC, c.customer_id ASC;
-
 
 
 -- Task 2: customers who have never had a cancelled order
